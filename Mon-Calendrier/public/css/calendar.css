@@ -1,0 +1,1059 @@
+/* ============================================
+   SaaS MODERNE 2026 - Design Notion/Linear/Stripe
+   ============================================ */
+
+:root {
+    /* Light theme - SaaS Modern Palette */
+    --bg-primary: #f6f8fa;           /* Very light background */
+    --bg-secondary: #ffffff;        /* Pure white */
+    --bg-tertiary: #f1f5f9;         /* Soft gray */
+    --text-primary: #1a1f36;        /* Deep dark */
+    --text-secondary: #64748b;      /* Medium gray */
+    --text-muted: #94a3b8;          /* Light gray */
+    --border-color: #e2e8f0;        /* Very light border */
+    --shadow: rgba(0, 0, 0, 0.04);  /* Very subtle shadow */
+    --shadow-hover: rgba(0, 0, 0, 0.08);
+    --navbar-bg: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);  /* Blue to teal */
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    /* Status colors - EXACTEMENT les mêmes */
+    --success: #22c55e;              /* Vert - demande acceptée */
+    --warning: #f59e0b;              /* Orange - demande en cours */
+    --danger: #ef4444;                /* Rouge - demande refusée */
+    --info: #3b82f6;
+    --accent-blue: #60a5fa;
+    --accent-green: #34d399;
+}
+
+[data-theme="dark"] {
+    /* Dark theme - Garder exactement comme avant */
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border-color: #374151;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-hover: rgba(0, 0, 0, 0.7);
+    --navbar-bg: linear-gradient(135deg, #1e40af 0%, #059669 100%);
+    --card-bg: #111827;
+    --input-bg: #1f2937;
+    --input-border: #4b5563;
+    /* Status colors - EXACTEMENT les mêmes */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    --accent-blue: #60a5fa;
+    --accent-green: #34d399;
+}
+
+/* ============================================
+   BASE - Typographie & Layout
+   ============================================ */
+
+* {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+[data-theme="dark"] body {
+    background-color: #0a0e1a;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(30, 64, 175, 0.1) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(5, 150, 105, 0.1) 0%, transparent 50%);
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* ============================================
+   HEADER - Gradient Moderne
+   ============================================ */
+
+.navbar {
+    background: var(--navbar-bg) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: none;
+    padding: 0;
+    height: 64px;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 20px;
+    color: white !important;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand i {
+    font-size: 22px;
+    opacity: 0.95;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 16px;
+    margin: 0 2px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+.navbar-text {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* ============================================
+   TITRE & NAVIGATION
+   ============================================ */
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 32px 0;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+}
+
+.d-flex.flex-row.align-items-center.justify-content-between {
+    margin-bottom: 32px;
+    padding: 0 4px;
+    align-items: center;
+}
+
+/* ============================================
+   BOUTONS - Modernes & Élégants
+   ============================================ */
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+    letter-spacing: -0.2px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 500;
+    padding: 10px 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 14px;
+}
+
+.btn-outline-light {
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 12px;
+    font-weight: 500;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   CALENDRIER - Cartes Modernes
+   ============================================ */
+
+.calendar__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 12px;
+    background: transparent;
+    margin: 32px 0;
+    border: none;
+    box-shadow: none;
+}
+
+.calendar__table th {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 16px 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .calendar__table th {
+    background: var(--bg-secondary);
+    color: #e5e7eb;
+    text-shadow: none;
+    font-weight: 600;
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+}
+
+.calendar__table td {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    height: 140px;
+    vertical-align: top;
+    padding: 16px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px var(--shadow);
+    cursor: pointer;
+}
+
+.calendar__table td:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-hover);
+    border-color: var(--info);
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .calendar__table {
+    border-spacing: 12px;
+}
+
+[data-theme="dark"] .calendar__table td {
+    background-color: #111827;
+    border-color: #374151;
+    color: #f3f4f6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .calendar__table td:hover {
+    background-color: #1f2937;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    border-color: #3b82f6;
+}
+
+.calendar__othermonth {
+    background-color: var(--bg-tertiary);
+    opacity: 0.6;
+}
+
+.calendar__othermonth:hover {
+    opacity: 0.8;
+}
+
+/* ============================================
+   NUMÉRO DES JOURS - Discret & Élégant
+   ============================================ */
+
+.calendar__day-link {
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    padding: 4px 8px;
+    transition: all 0.2s ease;
+}
+
+.calendar__day-link:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.calendar__day-link:hover .calendar__day {
+    color: var(--info);
+}
+
+.calendar__day {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+    display: inline-block;
+    letter-spacing: -0.2px;
+}
+
+[data-theme="dark"] .calendar__day {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.calendar__othermonth .calendar__day {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* ============================================
+   ÉVÉNEMENTS - Améliorés (Couleurs inchangées)
+   ============================================ */
+
+.calendar__event {
+    background: var(--info);
+    color: white;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+.calendar__event:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.calendar__event strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 2px;
+    font-size: 12px;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.calendar__event small {
+    font-size: 10px;
+    opacity: 0.9;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+/* Status colors - EXACTEMENT les mêmes couleurs */
+.status-en-cours {
+    background: #f59e0b !important;  /* Orange */
+    color: white !important;
+    border-left: 3px solid #d97706 !important;
+}
+
+.status-validé {
+    background: #22c55e !important;   /* Vert */
+    color: white !important;
+    border-left: 3px solid #16a34a !important;
+}
+
+.status-refusé {
+    background: #ef4444 !important;  /* Rouge */
+    color: white !important;
+    border-left: 3px solid #dc2626 !important;
+}
+
+/* ============================================
+   FORMULAIRES - Modernes
+   ============================================ */
+
+.form-control {
+    border: 1.5px solid var(--input-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+.form-control:focus {
+    border-color: var(--info);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    outline: none;
+    background-color: var(--input-bg);
+}
+
+.signup-form, .login-form, .request-form {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px var(--shadow);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.signup-form .form-label, .login-form .form-label, .request-form .form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.signup-form .btn-primary, .login-form .btn-primary, .request-form .btn-primary {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ============================================
+   CARDS & ALERTS
+   ============================================ */
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all 0.3s ease;
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px var(--shadow-hover);
+    transform: translateY(-2px);
+    border-color: var(--info);
+}
+
+.alert {
+    border: none;
+    border-radius: 12px;
+    font-weight: 500;
+    padding: 16px 20px;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: var(--success);
+    border-left-color: var(--success);
+}
+
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border-left-color: var(--danger);
+}
+
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+    border-left-color: var(--warning);
+}
+
+.alert-info {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--info);
+    border-left-color: var(--info);
+}
+
+/* ============================================
+   TABLE HEADERS (manage.php)
+   ============================================ */
+
+.table-theme-head th {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    padding: 16px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+[data-theme="dark"] .table-theme-head th {
+    background: linear-gradient(135deg, #1e3a8a 0%, #065f46 100%);
+    color: #ffffff;
+    border-bottom: 2px solid #3b82f6;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
+}
+
+.table-theme-head--accent th {
+    background: var(--navbar-bg);
+    color: white;
+}
+
+[data-theme="dark"] .table-theme-head--accent th {
+    background: linear-gradient(135deg, #1e40af 0%, #059669 100%);
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   MANAGE PAGE - Status & Actions
+   ============================================ */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: default;
+}
+
+.status-badge.status-en-cours {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.status-badge.status-validé {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.status-badge.status-refusé {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+[data-theme="dark"] .status-badge.status-en-cours {
+    background: linear-gradient(135deg, #92400e 0%, #78350f 100%);
+    color: #fcd34d;
+    border: 1px solid #f59e0b;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+    font-weight: 700;
+}
+
+[data-theme="dark"] .status-badge.status-validé {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #6ee7b7;
+    border: 1px solid #10b981;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+    font-weight: 700;
+}
+
+[data-theme="dark"] .status-badge.status-refusé {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: #fecaca;
+    border: 1px solid #ef4444;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+    font-weight: 700;
+}
+
+.status-select-wrapper .form-select {
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.status-select-wrapper .form-select:focus {
+    border-color: var(--info);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    outline: none;
+}
+
+.refusal-reason-wrapper textarea {
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 60px;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.refusal-reason-wrapper textarea:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    outline: none;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn-action {
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-action.btn-update {
+    background-color: var(--info);
+    color: white;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.btn-action.btn-update:hover {
+    background-color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-action.btn-edit {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-action.btn-edit:hover {
+    background-color: var(--border-color);
+    border-color: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+.btn-action.btn-delete {
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.btn-action.btn-delete:hover {
+    background-color: var(--danger);
+    color: white;
+    transform: translateY(-1px);
+}
+
+[data-theme="dark"] .status-select-wrapper .form-select {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border: 1.5px solid #4b5563;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .status-select-wrapper .form-select:focus {
+    background-color: #1f2937;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .refusal-reason-wrapper textarea {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border: 1.5px solid #4b5563;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .refusal-reason-wrapper textarea:focus {
+    background-color: #1f2937;
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .btn-action.btn-update {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+    font-weight: 600;
+}
+
+[data-theme="dark"] .btn-action.btn-update:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+[data-theme="dark"] .btn-action.btn-edit {
+    background-color: #374151;
+    color: #f9fafb;
+    border: 1px solid #4b5563;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .btn-action.btn-edit:hover {
+    background-color: #4b5563;
+    border-color: #6b7280;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .btn-action.btn-delete {
+    color: #fca5a5;
+    border-color: #ef4444;
+}
+
+[data-theme="dark"] .btn-action.btn-delete:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+
+.manage-table {
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.manage-table thead th {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 20px 16px;
+    border-bottom: 2px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.manage-table tbody td {
+    padding: 20px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.manage-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.manage-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.manage-table tbody tr:hover {
+    background-color: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .manage-table {
+    background-color: #111827;
+    border: 1px solid #374151;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .manage-table thead th {
+    background: linear-gradient(135deg, #1e3a8a 0%, #065f46 100%);
+    color: #ffffff;
+    border-bottom: 2px solid #3b82f6;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+[data-theme="dark"] .manage-table tbody td {
+    color: #f3f4f6;
+    border-bottom-color: #374151;
+    background-color: #111827;
+}
+
+[data-theme="dark"] .manage-table tbody td:nth-child(1) {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+[data-theme="dark"] .manage-table tbody td:nth-child(2) {
+    color: #e5e7eb;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .manage-table tbody td:nth-child(3) {
+    color: #f9fafb;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .manage-table tbody td:nth-child(4) {
+    color: #d1d5db;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .manage-table tbody td:nth-child(5) {
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .manage-table tbody tr:hover {
+    background-color: #1f2937;
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .manage-table tbody tr:hover td {
+    color: #ffffff;
+}
+
+.status-column {
+    min-width: 180px;
+}
+
+.status-display {
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .status-display {
+    padding: 4px 0;
+}
+
+[data-theme="dark"] .status-display .status-badge {
+    font-size: 12px;
+    padding: 7px 15px;
+    letter-spacing: 0.6px;
+}
+
+.actions-column {
+    min-width: 140px;
+    white-space: nowrap;
+}
+
+.table-form {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.table-form .btn-action {
+    width: 100%;
+    justify-content: center;
+}
+
+[data-theme="dark"] .table-form {
+    padding: 4px 0;
+}
+
+[data-theme="dark"] .table-form input[type="hidden"] {
+    display: none;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+
+    .calendar__table {
+        border-spacing: 8px;
+        margin: 24px 0;
+    }
+
+    .calendar__table th {
+        padding: 12px 8px;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .calendar__table td {
+        height: 100px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .calendar__day {
+        font-size: 13px;
+    }
+
+    .calendar__event {
+        font-size: 11px;
+        padding: 6px 10px;
+        margin-bottom: 4px;
+    }
+
+    .btn-primary {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    .d-flex.flex-row.align-items-center.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 16px;
+    }
+
+    .d-flex.flex-row.align-items-center.justify-content-between > div {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .manage-table {
+        font-size: 12px;
+    }
+
+    .manage-table thead th,
+    .manage-table tbody td {
+        padding: 12px 10px;
+    }
+
+    .status-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .btn-action {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    .manage-table {
+        font-size: 13px;
+    }
+
+    .manage-table thead th,
+    .manage-table tbody td {
+        padding: 16px 12px;
+    }
+
+    .status-column {
+        min-width: 160px;
+    }
+
+    .actions-column {
+        min-width: 120px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-action {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   DROPDOWN & NAVIGATION
+   ============================================ */
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 8px 24px var(--shadow-hover);
+    border-radius: 12px;
+    margin-top: 8px;
+    background-color: var(--card-bg);
+    padding: 8px;
+}
+
+.dropdown-item {
+    padding: 10px 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.dropdown-item:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.table {
+    color: var(--text-primary);
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.badge-success {
+    background-color: var(--success);
+    color: white;
+}
+
+.badge-warning {
+    background-color: var(--warning);
+    color: white;
+}
+
+.badge-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+.badge-info {
+    background-color: var(--info);
+    color: white;
+}
